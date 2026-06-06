@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -15,6 +16,16 @@ class DailyDiaryApp extends StatelessWidget {
     return MaterialApp(
       title: '每日小记',
       debugShowCheckedModeBanner: false,
+      locale: const Locale('zh', 'CN'),
+      supportedLocales: const [
+        Locale('zh', 'CN'),
+        Locale('en', 'US'),
+      ],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: ThemeData(
         colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
@@ -349,9 +360,17 @@ class _DiaryHomePageState extends State<DiaryHomePage> {
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
+      locale: const Locale('zh', 'CN'),
       initialDate: _selectedDate,
       firstDate: DateTime(2000),
       lastDate: DateTime(2100),
+      helpText: '选择日期',
+      cancelText: '取消',
+      confirmText: '确定',
+      fieldLabelText: '输入日期',
+      fieldHintText: '年/月/日',
+      errorFormatText: '请输入有效日期',
+      errorInvalidText: '日期超出可选范围',
     );
 
     if (picked == null) return;
